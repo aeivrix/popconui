@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Social preview source: a two-ink risograph print. Rendered to og.jpg at 1200×630. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #f4f3ee; }
+  svg { display: block; }
+  text { font-family: 'Wix Madefor Text', sans-serif; }
+  .ink { mix-blend-mode: multiply; }
+</style>
+</head>
+<body>
+<svg id="og" width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- uneven ink: noise eats into the coverage like a riso drum -->
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.2 0 0 0 -.55" result="a"/>
+      <feComposite in="SourceGraphic" in2="a" operator="in"/>
+    </filter>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" seed="2"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .2  0 0 0 0 .18  0 0 0 .09 0"/>
+    </filter>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(22)"><circle cx="4.5" cy="4.5" r="2.4" fill="#f15060"/></pattern>
+    <radialGradient id="fade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+    <mask id="shadowMask"><ellipse cx="910" cy="566" rx="150" ry="20" fill="url(#fade)"/></mask>
+  </defs>
+  <rect width="1200" height="630" fill="#f4f3ee"/>
+
+  <!-- red drum, printed first and slightly out of register -->
+  <g class="ink" filter="url(#grain)" transform="translate(5 3)">
+    <rect x="760" y="546" width="300" height="40" fill="url(#dots)" mask="url(#shadowMask)"/>
+    <g id="ghosts" fill="none" stroke="#f15060" stroke-width="1.05" stroke-linecap="round" stroke-linejoin="round"></g>
+    <g fill="#f15060">
+      <circle cx="96" cy="88" r="5" opacity=".45"/><circle cx="110" cy="72" r="6.5" opacity=".7"/>
+    </g>
+    <g id="chart" stroke="#f15060" fill="none" stroke-width="2"></g>
+    <text x="72" y="604" font-size="19" font-weight="500" fill="#f15060">aeivrix.github.io/popconui</text>
+  </g>
+
+  <!-- blue drum -->
+  <g class="ink" filter="url(#grain)">
+    <circle cx="131" cy="66" r="10" fill="#0078bf"/>
+    <path d="M86 102h62" stroke="#0078bf" stroke-width="5" stroke-linecap="round"/>
+    <text x="166" y="100" font-size="38" font-weight="800" letter-spacing="-1.2" fill="#0078bf">popconui</text>
+    <text x="72" y="268" font-size="94" font-weight="800" letter-spacing="-4.6" fill="#0078bf">Micro&#8209;interactions</text>
+    <text x="72" y="364" font-size="94" font-weight="800" letter-spacing="-4.6" fill="#0078bf">for next&#8209;gen UI.</text>
+    <text x="74" y="430" font-size="27" font-weight="500" fill="#0078bf">7,098 free icons that hop, swing and settle.</text>
+    <g id="bell" fill="none" stroke="#0078bf" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></g>
+    <path d="M700 562h420" stroke="#0078bf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <rect width="1200" height="630" filter="url(#paper)"/>
+</svg>
+<script type="module">
+  import { icons } from '../icons.js';
+  const body = icons.bell.replace(/<g class="[^"]*">|<\/g>/g, '');
+  const S = 12.5, X = 760, Y = 296;                 // 24-unit icon drawn 300px wide, sitting on the floor
+  const at = (rot, lift) => `translate(${X} ${Y - lift}) scale(${S}) rotate(${rot} 12 4)`;
+  document.getElementById('bell').innerHTML = `<g transform="${at(0, 0)}">${body}</g>`;
+  document.getElementById('ghosts').innerHTML = [[16, 16], [-10, 7]].map(([r, l]) => `<g transform="${at(r, l)}">${body}</g>`).join('');
+  // the timing chart from the site, in red: frames, keys, and what happens at them
+  const x = (p) => 74 + p * 520, y = 506;
+  let c = `<path d="M${x(0)} ${y}H${x(1)}"/>`;
+  for (let f = 0; f <= 21; f++) c += `<path d="M${x(f / 21)} ${y}v${f % 3 ? 7 : 11}" stroke-width="1.6"/>`;
+  for (const p of [0, .24, .4, .54, .67, .79, .9, 1]) c += `<circle cx="${x(p)}" cy="${y}" r="6.5" fill="#f4f3ee" stroke-width="2.6"/>`;
+  c += `<text x="${x(.24)}" y="${y - 18}" font-size="17" font-weight="700" fill="#f15060" stroke="none" text-anchor="middle">lift 1.75px</text>`;
+  c += `<text x="${x(.46)}" y="${y - 18}" font-size="17" font-weight="700" fill="#f15060" stroke="none" text-anchor="start">squash 10%</text>`;
+  c += `<text x="${x(1)}" y="${y - 18}" font-size="17" font-weight="700" fill="#f15060" stroke="none" text-anchor="end">0.7s</text>`;
+  document.getElementById('chart').innerHTML = c;
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
