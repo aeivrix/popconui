@@ -5,8 +5,9 @@ hover, tap or tab to them. One CSS file, no JavaScript, MIT licence.
 
 Browse and copy them at **https://aeivrix.github.io/popconui**.
 
-Each icon jumps, lands with a squash that ripples through it, then settles (0.7s). About 1,000
-also have a part with its own motion: bells swing, arrows slide, gears turn, eyes blink.
+Each icon jumps, lands with a squash that ripples through it, then settles (0.7s). About 1,100
+also have a part with its own motion: bells swing, arrows slide, gears turn, ticks draw themselves in.
+On the site you can scrub through the hop frame by frame, and pick several icons to download as a .zip.
 
 ## Use
 
@@ -33,6 +34,24 @@ also have a part with its own motion: bells swing, arrows slide, gears turn, eye
    </a>
    ```
 
+### React and Vue
+
+```bash
+npm i popconui
+```
+
+```jsx
+import 'popconui/popconui.css';
+import { IconBell, IconHeartFilled, PopconTrash } from 'popconui/react'; // or 'popconui/vue'
+
+<button aria-label="Delete"><PopconTrash size={20} /></button>
+```
+
+Tabler icons are `Icon<Name>` (filled ones end in `Filled`) and the originals are `Popcon<Name>`.
+Every icon is its own export, so your bundle only gets the ones you import. Types are included.
+
+### Options
+
 | | |
 |---|---|
 | `data-popcon-trigger` | Plays the icon on hover of any other element, like a card or row. |
@@ -55,10 +74,10 @@ Icons read best from 16px to 48px.
 
 - `popconui.css`: the hop and the part motions
 - `icons.js`: the 200 popcon originals (`groups`, `icons`, `icon(name, { size, stroke })`)
-- `build/build.mjs`: builds `dist/icons.json` from the originals plus Tabler Icons, through the sanitizer
+- `build/build.mjs`: builds `dist/icons.json` and the React and Vue components from the originals plus Tabler Icons, through the sanitizer
 - `index.html`: the site
 
-`npm run build` regenerates `dist/icons.json`.
+`npm run build` regenerates everything in `dist/`.
 
 ## Adding an icon
 

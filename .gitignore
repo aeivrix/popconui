@@ -1,0 +1,4 @@
+dist/react.*
+dist/vue.*
+node_modules/
+*.tgz

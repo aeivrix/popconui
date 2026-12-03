@@ -1,13 +1,25 @@
 {
   "name": "popconui",
   "version": "1.0.0",
-  "description": "Micro-interactions for icons: 7,098 free icons that hop, swing and settle on hover. One CSS file, no JavaScript.",
+  "description": "Micro-interactions for next-gen UI: 7,098 icons that hop, swing and settle. One CSS file, plus React and Vue components.",
   "license": "MIT",
   "type": "module",
-  "private": true,
-  "repository": "github:aeivrix/popconui",
+  "homepage": "https://aeivrix.github.io/popconui",
+  "repository": { "type": "git", "url": "git+https://github.com/aeivrix/popconui.git" },
+  "keywords": ["icons", "svg", "animation", "micro-interactions", "react", "vue", "tabler"],
+  "sideEffects": ["*.css"],
+  "exports": {
+    "./popconui.css": "./popconui.css",
+    "./react": { "types": "./dist/react.d.ts", "default": "./dist/react.js" },
+    "./vue": { "types": "./dist/vue.d.ts", "default": "./dist/vue.js" },
+    "./icons.json": "./dist/icons.json"
+  },
+  "files": ["popconui.css", "dist", "THIRD_PARTY_LICENSES"],
+  "peerDependencies": { "react": ">=16.8", "vue": ">=3" },
+  "peerDependenciesMeta": { "react": { "optional": true }, "vue": { "optional": true } },
   "scripts": {
     "build": "node build/build.mjs",
-    "check": "node build/build.mjs --check"
+    "check": "node build/build.mjs --check",
+    "prepublishOnly": "npm run check && npm run build"
   }
 }
