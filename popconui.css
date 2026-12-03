@@ -1,6 +1,7 @@
 /* popconui: icons that hop. MIT licence. https://github.com/aeivrix/popconui
    Wrap an icon in <span class="pop">. It hops when its link, button, label or
-   [data-pop-trigger] is hovered or keyboard-focused, or when .pop-play is added. */
+   [data-pop-trigger] is hovered or keyboard-focused, or when .pop-play is added.
+   Set --pop-lift on a wrapper to scale the jump (1 = 1.75px, tuned for 16-48px icons). */
 
 .pop { display: inline-flex; vertical-align: middle; transform-origin: 50% 100%; } /* lands on its base */
 .pop svg { overflow: visible; }
@@ -17,7 +18,7 @@
 /* The hop: jump, land with a squash, ripple, settle. Width and height move against each other. */
 @keyframes pop-hop {
   0%   { transform: none;                                   animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
-  24%  { transform: translateY(-1.75px) scale(0.96, 1.045); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  24%  { transform: translateY(calc(-1.75px * var(--pop-lift, 1))) scale(0.96, 1.045); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
   40%  { transform: translateY(0) scale(1.1, 0.9);          animation-timing-function: ease-out; }
   54%  { transform: scale(0.96, 1.04);                      animation-timing-function: ease-in-out; }
   67%  { transform: scale(1.03, 0.97);                      animation-timing-function: ease-in-out; }
@@ -56,4 +57,12 @@
 .pc-beat  { transform-origin: 50% 50%;  --pc-a: scale(1.2);    --pc-b: scale(0.92);   --pc-c: scale(1.04); }
 .pc-blink { transform-origin: 50% 50%;  --pc-a: scaleY(0.1);   --pc-b: scaleY(1.05);  --pc-c: scaleY(0.98); }
 .pc-spin  { transform-origin: 50% 50%;  --pc-anim: pop-spin; }
+.pc-sw    { --pc-a: translate(-2px, 2px); --pc-b: translate(0.7px, -0.7px); --pc-c: translate(-0.3px, 0.3px); }
+.pc-slide { --pc-a: translateX(9px);    --pc-b: translateX(7.5px);  --pc-c: translateX(8.2px); }
+.pc-shake { --pc-a: translateX(-1.5px); --pc-b: translateX(1.5px);  --pc-c: translateX(-0.6px); }
+.pc-tilt  { transform-origin: 50% 50%;  --pc-a: rotate(-22deg); --pc-b: rotate(9deg);   --pc-c: rotate(-3deg); }
+.pc-tick  { transform-origin: 50% 100%; --pc-a: rotate(60deg);  --pc-b: rotate(40deg);  --pc-c: rotate(48deg); }
+.pc-wave  { transform-origin: 0 50%;    --pc-a: skewY(-9deg) scaleX(0.9); --pc-b: skewY(6deg); --pc-c: skewY(-2deg); }
+.pc-roll  { transform-origin: 50% 50%;  --pc-a: scaleX(0.15);  --pc-b: scaleX(1.15);  --pc-c: scaleX(0.95); }
+.pc-flip  { transform-origin: 0 50%;    --pc-a: scaleX(0.25);  --pc-b: scaleX(1.06);  --pc-c: scaleX(0.97); }
 .pc-draw  { stroke-dasharray: 1;        --pc-anim: pop-draw; } /* give the path pathLength="1" */

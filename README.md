@@ -1,6 +1,6 @@
 # popconui
 
-Outline icons that hop when you hover them. Free and MIT licensed.
+144 outline icons that hop when you hover them. Free and MIT licensed.
 
 Browse and copy them at **https://aeivrix.github.io/popconui**.
 
@@ -29,12 +29,14 @@ It plays when the closest `a`, `button`, `label`, `summary` or `[role=button]` i
 keyboard-focused. For anything else, add `data-pop-trigger` to it. To play it from code, add the
 class `pop-play`. With reduced motion turned on, nothing moves.
 
+To make the jump bigger on large icons, set `--pop-lift` on a parent (`1` is 1.75px).
+
 Icons read best from 16px to 48px.
 
 ## Files
 
 - `popconui.css`: the hop and the part motions
-- `icons.js`: every icon's SVG markup, plus `icon(name, { size, stroke })` to build a full `<svg>`
+- `icons.js`: every icon's SVG markup, grouped by category (`groups`, `icons`), plus `icon(name, { size, stroke })` to build a full `<svg>`
 - `index.html`: the gallery site
 
 ## Adding an icon
