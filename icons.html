@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All 7,098 icons | popconui</title>
+<meta name="description" content="7,098 free icons that hop, swing and settle when people hover, tap or tab to them. One CSS file, React and Vue components, MIT licence.">
+<meta name="theme-color" content="#f5f6f3">
+<meta property="og:title" content="popconui: micro-interactions for next-gen UI">
+<meta property="og:description" content="7,098 free icons that hop, swing and settle. One CSS file, React and Vue components, MIT.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='4.5' cy='15.5' r='1.8' fill='%231a1b1f' opacity='.3'/%3E%3Ccircle cx='9' cy='9.5' r='2.4' fill='%231a1b1f' opacity='.55'/%3E%3Ccircle cx='15.5' cy='7.5' r='4' fill='%231a1b1f'/%3E%3Cpath d='M2.5 21h19' stroke='%231a1b1f' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="dist/icons.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="popconui.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<a class="sr" href="#q">Skip to search</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="popconui home"><span class="popcon" id="mark"></span>popconui</a>
+    <nav aria-label="Sections">
+      <a href="icons.html" aria-current="page">Icons</a>
+      <a href="./#in-use">In use</a>
+      <a href="./#install">Install</a>
+      <a href="./#safety">Safety</a>
+    </nav>
+    <a class="btn line sm gh" href="https://github.com/aeivrix/popconui" aria-label="popconui on GitHub, star count"><span class="popcon" data-i="t:brand-github"></span><span class="lbl">GitHub</span><span class="popcon star" data-i="o:star"></span><span id="stars">–</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="page-head">
+    <div class="wrap">
+      <h1 class="page-title">Every icon</h1>
+      <p class="lead">Search by name or meaning, like “notification” or “money”. Click an icon to copy it, or pick several to download as a set.</p>
+      <div class="browser">
+        <div class="toolbar">
+          <div class="tool-row">
+            <label class="search"><span class="popcon" data-i="o:search"></span><input id="q" type="search" placeholder="Search 7,098 icons" autocomplete="off" spellcheck="false" aria-label="Search icons"><button class="clear" id="clear" aria-label="Clear search" hidden><span data-i="o:x"></span></button><kbd class="k" aria-hidden="true">/</kbd></label>
+            <div class="seg" role="group" aria-label="Style" id="sets">
+              <button aria-pressed="true" data-set="">All</button>
+              <button aria-pressed="false" data-set="o" title="Drawn for popconui, with parts that move">Originals</button>
+              <button aria-pressed="false" data-set="t">Outline</button>
+              <button aria-pressed="false" data-set="f">Filled</button>
+            </div>
+            <label class="select"><span class="sr">Category</span><select id="cat"><option value="">All categories</option></select></label>
+          </div>
+          <div class="tool-row sub">
+            <span id="status" aria-live="polite">Loading icons…</span>
+            <div class="knobs">
+              <label class="check"><input type="checkbox" id="moving">Moving parts only</label>
+              <label class="knob">Size <input id="size" type="range" min="16" max="48" step="1" value="26"><output id="sizeOut">26</output></label>
+              <label class="knob">Stroke <input id="stroke" type="range" min="1" max="2.5" step="0.25" value="1.75"><output id="strokeOut">1.75</output></label>
+              <button class="btn line sm pick" id="pick" aria-pressed="false"><span class="popcon" data-i="o:folder-plus"></span>Pick several</button>
+            </div>
+          </div>
+        </div>
+        <div class="grid" id="grid" aria-label="Icons"></div>
+        <div class="more"><button class="btn line" id="moreBtn" hidden>Show more</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>popconui is MIT licensed. It includes <a href="https://tabler.io/icons">Tabler Icons</a> by Paweł Kuna.</span>
+    <span class="links"><a href="https://github.com/aeivrix/popconui">GitHub</a><a href="https://www.npmjs.com/package/popconui">npm</a><a href="https://github.com/aeivrix/popconui/issues/new">Request an icon</a></span>
+  </div>
+</footer>
+
+<div class="tray" id="tray" role="region" aria-label="Your set">
+  <span class="count" id="trayCount">0 icons</span>
+  <div class="strip" id="trayStrip"></div>
+  <button class="btn sm ghosty hide-sm" id="trayReact">Copy React import</button>
+  <button class="btn sm" id="trayZip"><span class="popcon" data-i="o:download"></span>Download .zip</button>
+  <button class="btn sm icon ghosty" id="trayClear" aria-label="Clear the set" title="Clear the set"><span class="popcon" data-i="o:trash"></span></button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="inspector" id="inspector" aria-label="Icon details" aria-hidden="true">
+  <div class="ins-head">
+    <span class="crumb" id="crumb"></span>
+    <button class="btn line sm icon" id="prev" aria-label="Previous icon" title="Previous (←)"><span data-i="o:chevron-left"></span></button>
+    <button class="btn line sm icon" id="next" aria-label="Next icon" title="Next (→)"><span data-i="o:chevron-right"></span></button>
+    <button class="btn line sm icon" id="closeIns" aria-label="Close" title="Close (Esc)"><span data-i="o:x"></span></button>
+  </div>
+  <div class="ins-scroll">
+    <div class="stage" id="stage" title="Click to play">
+      <div class="fig3"><span class="popcon" id="stageIco"></span><div class="shadow"></div></div>
+      <div class="stage-tools">
+        <div class="mini-seg" role="group" aria-label="Preview"><button aria-pressed="true" data-mode="loop">Loop</button><button aria-pressed="false" data-mode="once">Once</button></div>
+        <div class="mini-seg" role="group" aria-label="Background"><button aria-pressed="true" data-bg="light">Light</button><button aria-pressed="false" data-bg="dark">Dark</button></div>
+      </div>
+    </div>
+    <div class="ins-title"><div><h3 id="insName"></h3><div class="ins-sub" id="insSub"></div></div><button class="btn line sm addset" id="addSet" aria-pressed="false"><span class="popcon" data-i="o:folder-plus"></span><span>Add to set</span></button></div>
+    <div class="copy-grid">
+      <button class="btn wide" data-copy="html"><span class="popcon" data-i="o:copy"></span>Copy HTML</button>
+      <button class="btn line" data-copy="react">React</button>
+      <button class="btn line" data-copy="jsx">JSX</button>
+      <button class="btn line" data-copy="svg">SVG</button>
+      <button class="btn line" id="dl"><span class="popcon" data-i="o:download"></span>File</button>
+    </div>
+    <div><div class="field-label"><span id="codeLabel">HTML</span><span id="insSize"></span></div><pre class="code" id="insCode"></pre></div>
+    <p class="note">For an icon-only button, label the button: <code>aria-label="…"</code>. The icon is hidden from screen readers.</p>
+    <div class="tags" id="insTags"></div>
+  </div>
+  <div class="ins-foot"><span id="insLicense"></span><button class="btn line sm" data-copy="url"><span class="popcon" data-i="o:link"></span>Copy link</button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"><span class="popcon" id="toastIco"></span><span id="toastMsg"></span></div>
+<script type="module" src="catalogue.js"></script>
+</body>
+</html>
