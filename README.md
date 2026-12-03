@@ -42,4 +42,3 @@ Icons read best from 16px to 48px.
 Draw it on a 24×24 grid with a 1.75 stroke, add it to `icons.js`, and give the part that should move
 `class="pc pc-<motion>"`. The motions are listed at the bottom of `popconui.css`.
 
-The hop is inspired by [Jiggicons](https://jiggicons.com). The icons here are drawn from scratch.
