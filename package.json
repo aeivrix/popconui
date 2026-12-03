@@ -1,0 +1,13 @@
+{
+  "name": "popconui",
+  "version": "1.0.0",
+  "description": "Micro-interactions for icons: 7,098 free icons that hop, swing and settle on hover. One CSS file, no JavaScript.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "repository": "github:aeivrix/popconui",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "check": "node build/build.mjs --check"
+  }
+}

@@ -1,46 +1,70 @@
 # popconui
 
-200 outline icons that hop when you hover them. Free and MIT licensed.
+Micro-interactions for next-gen UI: 7,098 free icons that hop, swing and settle when people
+hover, tap or tab to them. One CSS file, no JavaScript, MIT licence.
 
 Browse and copy them at **https://aeivrix.github.io/popconui**.
 
-Each icon jumps, lands with a squash that ripples through it, then settles (0.7s).
-Some icons also have a part with its own motion: the bin lid lifts, the bell swings, the gear turns.
-It is all CSS. There is no JavaScript to load.
+Each icon jumps, lands with a squash that ripples through it, then settles (0.7s). About 1,000
+also have a part with its own motion: bells swing, arrows slide, gears turn, eyes blink.
 
 ## Use
 
-1. Add the stylesheet:
+1. Add the stylesheet once:
 
    ```html
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@main/popconui.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@1/popconui.css">
    ```
 
-2. Copy an icon from the site and wrap it in `<span class="pop">` inside a link or button:
+   For an exact version the browser checks, pin it:
 
    ```html
-   <a href="/projects">
-     <span class="pop"><svg …></svg></span>
-     Projects
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@1.0.0/popconui.css"
+     integrity="sha384-meEcKmnwPToqciL/LahlTV7rR9bJ4kmjnkgvmGK+aGc3niFrtjpvoKRpMarEEUoS" crossorigin="anonymous">
+   ```
+
+2. Copy an icon from the site (HTML or JSX). It comes wrapped in `<span class="popcon">`.
+   Put it inside a link or button:
+
+   ```html
+   <a href="/inbox">
+     <span class="popcon"><svg …></svg></span>
+     Inbox
    </a>
    ```
 
-It plays when the closest `a`, `button`, `label`, `summary` or `[role=button]` is hovered or
-keyboard-focused. For anything else, add `data-pop-trigger` to it. To play it from code, add the
-class `pop-play`. With reduced motion turned on, nothing moves.
-
-To make the jump bigger on large icons, set `--pop-lift` on a parent (`1` is 1.75px).
+| | |
+|---|---|
+| `data-popcon-trigger` | Plays the icon on hover of any other element, like a card or row. |
+| `.popcon-play` | Add from code to play once. |
+| `.popcon-loop` | Repeats with a pause, for things that need attention. |
+| `--popcon-lift` | Scales the jump (`1` = 1.75px; `3` suits 64px icons). |
+| `--popcon-speed` | Length of one play (default `0.7s`). |
 
 Icons read best from 16px to 48px.
+
+## Safety
+
+- Every SVG passes an allow-list at build time (`build/build.mjs`): plain shapes and presentation
+  attributes only, no scripts, links, styles or event handlers. `npm run check` runs its self-test.
+- With reduced motion turned on, nothing animates.
+- Only `transform` and `stroke-dashoffset` animate, so nothing around an icon moves.
+- Copied icons carry `aria-hidden="true"` and `focusable="false"`. Label the button, not the icon.
 
 ## Files
 
 - `popconui.css`: the hop and the part motions
-- `icons.js`: every icon's SVG markup, grouped by category (`groups`, `icons`), plus `icon(name, { size, stroke })` to build a full `<svg>`
-- `index.html`: the gallery site
+- `icons.js`: the 200 popcon originals (`groups`, `icons`, `icon(name, { size, stroke })`)
+- `build/build.mjs`: builds `dist/icons.json` from the originals plus Tabler Icons, through the sanitizer
+- `index.html`: the site
+
+`npm run build` regenerates `dist/icons.json`.
 
 ## Adding an icon
 
-Draw it on a 24×24 grid with a 1.75 stroke, add it to `icons.js`, and give the part that should move
-`class="pc pc-<motion>"`. The motions are listed at the bottom of `popconui.css`.
+Draw it on a 24×24 grid with a 1.75 stroke, add it to `icons.js`, and give the part that should
+move `class="pc pc-<motion>"`. The motions are listed at the bottom of `popconui.css`.
 
+## Credits
+
+Includes [Tabler Icons](https://tabler.io/icons) by Paweł Kuna, MIT licensed. See `THIRD_PARTY_LICENSES`.
