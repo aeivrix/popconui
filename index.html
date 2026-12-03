@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>popconui: icons that hop</title>
+<meta name="description" content="Free, open-source outline icons that hop when you hover them. One CSS file, no JavaScript.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4f2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="popconui.css">
+<style>
+  :root {
+    --paper: #f5f2ea; --card: #fffdf8; --ink: #191712; --mute: #79736a; --line: #e4dfd3;
+    --hot: #ff4f2b; --size: 28px; --stroke: 1.75;
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif; color: var(--ink); background: var(--paper);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  a { color: inherit; }
+  code, pre, .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-size: 15px; }
+  header.top nav { display: flex; gap: 6px; }
+  .chip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+  .chip:hover, .chip:focus-visible { background: var(--card); box-shadow: 0 0 0 1px var(--line); outline: none; }
+
+  .hero { padding-block: 64px 40px; }
+  .word { font-size: clamp(64px, 15vw, 188px); font-weight: 800; letter-spacing: -0.055em; line-height: 0.85; margin: 0; }
+  .word .pop { cursor: default; }
+  .word .o { color: var(--hot); }
+  .lede { font-size: clamp(19px, 2.3vw, 25px); max-width: 30ch; line-height: 1.3; margin: 28px 0 0; color: #3c372f; }
+  .lede b { font-weight: 700; color: var(--ink); }
+
+  .demo { margin-top: 40px; display: inline-flex; gap: 4px; padding: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; flex-wrap: wrap; }
+  .demo a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 15px; border-radius: 11px; text-decoration: none; font-weight: 500; font-size: 15px; }
+  .demo a:hover, .demo a:focus-visible { background: var(--paper); outline: none; }
+  .hint { font-size: 13px; color: var(--mute); margin: 12px 0 0 4px; }
+
+  .bar { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 88%, transparent); backdrop-filter: blur(10px); padding: 14px 0; border-bottom: 1px solid var(--line); margin-top: 48px; }
+  .bar .wrap { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  .search { flex: 1 1 240px; display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; }
+  .search:focus-within { border-color: var(--ink); }
+  .search input { border: 0; outline: 0; background: none; font: inherit; font-size: 16px; padding: 11px 0; flex: 1; color: var(--ink); min-width: 0; }
+  .search kbd { font: 500 12px 'JetBrains Mono', monospace; color: var(--mute); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+  .knob { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--mute); }
+  .knob output { font: 500 13px 'JetBrains Mono', monospace; color: var(--ink); min-width: 4ch; }
+  input[type=range] { accent-color: var(--ink); width: 110px; }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; padding-block: 28px 80px; align-items: start; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .tile { all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; background: var(--card); border: 1px solid var(--line); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: border-color .15s, box-shadow .15s; }
+  .tile:hover { border-color: #cfc8b8; }
+  .tile:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+  .tile[aria-pressed=true] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+  .tile svg { width: var(--size); height: var(--size); stroke-width: var(--stroke); }
+  .tile span.name { font-size: 12.5px; color: var(--mute); }
+  .empty { grid-column: 1 / -1; padding: 60px 0; text-align: center; color: var(--mute); }
+
+  aside { position: sticky; top: 92px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px; }
+  .stage { aspect-ratio: 1.25; border-radius: 14px; display: grid; place-items: center; cursor: pointer;
+    background: radial-gradient(circle, #e3ddcf 1px, transparent 1.2px) 0 0 / 16px 16px, var(--paper); }
+  .stage svg { width: 76px; height: 76px; stroke-width: var(--stroke); }
+  .sel-name { display: flex; justify-content: space-between; align-items: baseline; margin: 16px 2px 12px; }
+  .sel-name h2 { margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+  .sel-name span { font-size: 13px; color: var(--mute); }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border-radius: 11px; font-weight: 500; font-size: 14.5px; border: 1px solid var(--line); }
+  .btn:hover { background: var(--paper); }
+  .btn:focus-visible { box-shadow: 0 0 0 2px var(--ink); }
+  .btn.main { grid-column: 1 / -1; background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn.main:hover { background: #000; }
+  .btn svg { width: 18px; height: 18px; }
+  .snip { margin: 14px 0 0; padding: 12px; background: var(--paper); border-radius: 10px; font-size: 11.5px; line-height: 1.5; color: #4d473d; white-space: pre-wrap; word-break: break-all; max-height: 132px; overflow: auto; }
+
+  .use { border-top: 1px solid var(--line); padding-block: 72px; }
+  .use h2 { font-size: clamp(34px, 5vw, 54px); letter-spacing: -0.045em; margin: 0 0 36px; font-weight: 800; line-height: 1; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; counter-increment: s; }
+  .step::before { content: counter(s); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hot); color: #fff; font-weight: 700; font-size: 14px; }
+  .step h3 { margin: 14px 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+  .step p { margin: 0 0 14px; color: #4d473d; line-height: 1.45; font-size: 15px; }
+  .step pre { margin: 0; padding: 13px; background: var(--ink); color: #efe9dc; border-radius: 10px; font-size: 12px; line-height: 1.55; overflow-x: auto; }
+
+  footer { border-top: 1px solid var(--line); padding: 26px 0 40px; font-size: 14px; color: var(--mute); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: var(--paper); padding: 11px 16px; border-radius: 12px; font-size: 14.5px; display: flex; gap: 9px; align-items: center; transition: .25s; pointer-events: none; z-index: 10; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .toast svg { width: 18px; height: 18px; color: #7ee0a8; }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+    .bar .wrap { gap: 10px 18px; }
+    .search { flex-basis: 100%; }
+    .knob { flex: 1; }
+    .knob input[type=range] { flex: 1; min-width: 0; }
+    aside { position: static; order: -1; display: grid; grid-template-columns: 120px 1fr; gap: 0 16px; align-items: center; }
+    .stage { aspect-ratio: 1; grid-row: span 2; }
+    .stage svg { width: 56px; height: 56px; }
+    .sel-name { margin: 0 0 10px; }
+    .snip { display: none; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<header class="top wrap">
+  <a class="chip" href="#" aria-label="popconui home"><span class="pop" data-i="heart" style="color:var(--hot)"></span><b>popconui</b></a>
+  <nav>
+    <a class="chip" href="#use"><span class="pop" data-i="code"></span>Use</a>
+    <a class="chip" href="https://github.com/aeivrix/popconui"><span class="pop" data-i="star"></span>GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <h1 class="word" aria-label="popconui"><span class="pop">p</span><span class="pop o">o</span><span class="pop">p</span><span class="pop">c</span><span class="pop o">o</span><span class="pop">n</span><span class="pop">u</span><span class="pop">i</span></h1>
+    <p class="lede">Outline icons that <b>hop</b> when you hover them. Free, MIT licensed, one CSS file and no JavaScript.</p>
+    <nav class="demo" aria-label="Example navigation">
+      <a href="#icons"><span class="pop" data-i="home"></span>Home</a>
+      <a href="#icons"><span class="pop" data-i="folder"></span>Projects</a>
+      <a href="#icons"><span class="pop" data-i="pen"></span>Writing</a>
+      <a href="#icons"><span class="pop" data-i="mail"></span>Contact</a>
+    </nav>
+    <p class="hint">Hover these. Each icon jumps, lands with a squash and settles, and some have a part that moves too.</p>
+  </section>
+
+  <div class="bar" id="icons">
+    <div class="wrap">
+      <label class="search"><span class="pop" data-i="search"></span><input id="q" type="search" placeholder="Search icons" autocomplete="off" aria-label="Search icons"><kbd>/</kbd></label>
+      <label class="knob">Size <input id="size" type="range" min="16" max="48" step="1" value="28"><output id="sizeOut">28px</output></label>
+      <label class="knob">Stroke <input id="stroke" type="range" min="1" max="2.5" step="0.25" value="1.75"><output id="strokeOut">1.75</output></label>
+    </div>
+  </div>
+
+  <div class="layout wrap">
+    <div class="grid" id="grid" role="list"></div>
+    <aside aria-live="polite">
+      <div class="stage" id="stage" data-pop-trigger title="Hover or click to play"></div>
+      <div>
+        <div class="sel-name"><h2 id="selName"></h2><span id="count"></span></div>
+        <div class="actions">
+          <button class="btn main" id="copySvg"><span class="pop" data-i="copy"></span>Copy SVG</button>
+          <button class="btn" id="copyHtml"><span class="pop" data-i="code"></span>HTML</button>
+          <button class="btn" id="dl"><span class="pop" data-i="download"></span>.svg</button>
+        </div>
+      </div>
+      <pre class="snip mono" id="snip"></pre>
+    </aside>
+  </div>
+
+  <section class="use wrap" id="use">
+    <h2>Three steps.</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Add the CSS</h3>
+        <p>It holds the hop and the part motions. Nothing else to install.</p>
+        <pre>&lt;link rel="stylesheet"
+  href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@main/popconui.css"&gt;</pre>
+      </div>
+      <div class="step">
+        <h3>Wrap an icon</h3>
+        <p>Copy any icon above with <b>HTML</b> and put it inside a link or button.</p>
+        <pre>&lt;a href="/projects"&gt;
+  &lt;span class="pop"&gt;&lt;svg …&gt;&lt;/svg&gt;&lt;/span&gt;
+  Projects
+&lt;/a&gt;</pre>
+      </div>
+      <div class="step">
+        <h3>Hover it</h3>
+        <p>Links, buttons and labels trigger it, on hover and keyboard focus. Anything else: add <code>data-pop-trigger</code>. To play it from code, add the class <code>pop-play</code>.</p>
+        <pre>&lt;li data-pop-trigger&gt;…&lt;/li&gt;</pre>
+      </div>
+    </div>
+    <p class="hint" style="margin-top:22px">Use icons at 16px or larger. With reduced motion turned on, nothing moves.</p>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>popconui · MIT licence · free to use anywhere</span><a href="https://github.com/aeivrix/popconui">github.com/aeivrix/popconui</a></div></footer>
+<div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="toastMsg"></span></div>
+
+<script type="module">
+  import { icons, icon } from './icons.js';
+  const $ = (id) => document.getElementById(id);
+  const names = Object.keys(icons);
+  const opts = () => ({ size: +$('size').value, stroke: +$('stroke').value });
+  let sel = 'folder';
+
+  for (const el of document.querySelectorAll('[data-i]')) el.innerHTML = icon(el.dataset.i, { size: 18 });
+
+  $('grid').innerHTML = names.map((n) =>
+    `<button class="tile" role="listitem" data-name="${n}" aria-pressed="false"><span class="pop">${icon(n)}</span><span class="name">${n}</span></button>`
+  ).join('') + '<p class="empty" hidden>No icons match. <a href="https://github.com/aeivrix/popconui/issues">Ask for one?</a></p>';
+
+  function select(n) {
+    sel = n;
+    for (const t of document.querySelectorAll('.tile')) t.setAttribute('aria-pressed', t.dataset.name === n);
+    $('stage').innerHTML = `<span class="pop">${icon(n)}</span>`;
+    $('selName').textContent = n;
+    $('snip').textContent = icon(n, opts());
+    play();
+  }
+  function play() { // re-adding the class restarts the animation
+    $('stage').classList.remove('pop-play'); void $('stage').offsetWidth; $('stage').classList.add('pop-play');
+  }
+  $('stage').onclick = play;
+  $('grid').onclick = (e) => { const t = e.target.closest('.tile'); if (t) select(t.dataset.name); };
+
+  $('q').oninput = () => {
+    const q = $('q').value.trim().toLowerCase(); let shown = 0;
+    for (const t of document.querySelectorAll('.tile')) { const on = t.dataset.name.includes(q); t.hidden = !on; shown += on; }
+    document.querySelector('.empty').hidden = shown > 0;
+    $('count').textContent = `${shown} of ${names.length}`;
+  };
+  addEventListener('keydown', (e) => { if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); } });
+
+  for (const k of ['size', 'stroke']) $(k).oninput = () => {
+    const v = $(k).value; document.documentElement.style.setProperty('--' + k, k === 'size' ? v + 'px' : v);
+    $(k + 'Out').textContent = k === 'size' ? v + 'px' : v; $('snip').textContent = icon(sel, opts());
+  };
+
+  let timer;
+  function toast(msg) { $('toastMsg').textContent = msg; $('toast').classList.add('on'); clearTimeout(timer); timer = setTimeout(() => $('toast').classList.remove('on'), 1600); }
+  async function copy(text, msg) { await navigator.clipboard.writeText(text); toast(msg); }
+  $('copySvg').onclick = () => copy(icon(sel, opts()), `Copied ${sel}.svg`);
+  $('copyHtml').onclick = () => copy(`<span class="pop">${icon(sel, opts())}</span>`, `Copied ${sel} as HTML`);
+  $('dl').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([icon(sel, opts())], { type: 'image/svg+xml' }));
+    a.download = sel + '.svg'; a.click(); URL.revokeObjectURL(a.href); toast(`Saved ${sel}.svg`);
+  };
+
+  $('count').textContent = `${names.length} icons`;
+  select(sel);
+</script>
+</body>
+</html>

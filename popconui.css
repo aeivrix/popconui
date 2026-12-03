@@ -1,0 +1,59 @@
+/* popconui: icons that hop. MIT licence. https://github.com/aeivrix/popconui
+   Wrap an icon in <span class="pop">. It hops when its link, button, label or
+   [data-pop-trigger] is hovered or keyboard-focused, or when .pop-play is added. */
+
+.pop { display: inline-flex; vertical-align: middle; transform-origin: 50% 100%; } /* lands on its base */
+.pop svg { overflow: visible; }
+.pop .pc { transform-box: fill-box; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(a, button, label, summary, [role=button], [data-pop-trigger]):is(:hover, :focus-visible) .pop,
+  .pop:hover, .pop-play .pop, .pop.pop-play { animation: pop-hop 0.7s; }
+
+  :where(a, button, label, summary, [role=button], [data-pop-trigger]):is(:hover, :focus-visible) .pop .pc,
+  .pop:hover .pc, .pop-play .pop .pc, .pop.pop-play .pc { animation: var(--pc-anim, pop-part) 0.7s; }
+}
+
+/* The hop: jump, land with a squash, ripple, settle. Width and height move against each other. */
+@keyframes pop-hop {
+  0%   { transform: none;                                   animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  24%  { transform: translateY(-1.75px) scale(0.96, 1.045); animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); }
+  40%  { transform: translateY(0) scale(1.1, 0.9);          animation-timing-function: ease-out; }
+  54%  { transform: scale(0.96, 1.04);                      animation-timing-function: ease-in-out; }
+  67%  { transform: scale(1.03, 0.97);                      animation-timing-function: ease-in-out; }
+  79%  { transform: scale(0.985, 1.015);                    animation-timing-function: ease-in-out; }
+  90%  { transform: scale(1.005, 0.995); }
+  100% { transform: none; }
+}
+
+/* An icon's own motion: a part goes to --pc-a, swings back past rest to --pc-b, then --pc-c, then rests. */
+@keyframes pop-part {
+  0%   { transform: none; animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1); }
+  30%  { transform: var(--pc-a); animation-timing-function: ease-in-out; }
+  55%  { transform: var(--pc-b); animation-timing-function: ease-in-out; }
+  78%  { transform: var(--pc-c); animation-timing-function: ease-in-out; }
+  100% { transform: none; }
+}
+@keyframes pop-spin {
+  0%   { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  70%  { transform: rotate(375deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pop-draw { 0% { stroke-dashoffset: 1; } 65%, 100% { stroke-dashoffset: 0; } }
+
+.pc-up    { --pc-a: translateY(-2.5px); --pc-b: translateY(0.8px);  --pc-c: translateY(-0.3px); }
+.pc-down  { --pc-a: translateY(2.5px);  --pc-b: translateY(-0.8px); --pc-c: translateY(0.3px); }
+.pc-left  { --pc-a: translateX(-2px);   --pc-b: translateX(0.7px);  --pc-c: translateX(-0.3px); }
+.pc-right { --pc-a: translateX(2.5px);  --pc-b: translateX(-0.8px); --pc-c: translateX(0.3px); }
+.pc-fly   { --pc-a: translate(2.5px, -2.5px); --pc-b: translate(-0.8px, 0.8px); --pc-c: translate(0.3px, -0.3px); }
+.pc-back  { --pc-a: translate(-1.5px, -1.5px); --pc-b: translate(0.5px, 0.5px); --pc-c: translate(-0.2px, -0.2px); }
+.pc-look  { --pc-a: translate(-1.5px, -1px); --pc-b: translate(1.2px, 0.4px); --pc-c: translate(-0.4px, 0); }
+.pc-swing { transform-origin: 50% 0;    --pc-a: rotate(16deg);  --pc-b: rotate(-10deg); --pc-c: rotate(4deg); }
+.pc-sway  { transform-origin: 50% 100%; --pc-a: rotate(-10deg); --pc-b: rotate(6deg);   --pc-c: rotate(-2deg); }
+.pc-lift  { transform-origin: 0 100%;   --pc-a: rotate(-20deg) translateY(-1px); --pc-b: rotate(3deg); --pc-c: rotate(-3deg); }
+.pc-open  { transform-origin: 50% 100%; --pc-a: skewX(-14deg) scaleY(0.8); --pc-b: skewX(4deg) scaleY(1.03); --pc-c: skewX(-2deg); }
+.pc-flap  { transform-origin: 50% 0;    --pc-a: scaleY(-0.7); --pc-b: scaleY(-0.5); --pc-c: scaleY(-0.6); }
+.pc-beat  { transform-origin: 50% 50%;  --pc-a: scale(1.2);    --pc-b: scale(0.92);   --pc-c: scale(1.04); }
+.pc-blink { transform-origin: 50% 50%;  --pc-a: scaleY(0.1);   --pc-b: scaleY(1.05);  --pc-c: scaleY(0.98); }
+.pc-spin  { transform-origin: 50% 50%;  --pc-anim: pop-spin; }
+.pc-draw  { stroke-dasharray: 1;        --pc-anim: pop-draw; } /* give the path pathLength="1" */
