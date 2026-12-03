@@ -140,4 +140,13 @@ ${C('&lt;!-- @1 gets fixes within version 1; @1.0.0 never changes --&gt;')}`,
   showTab('html');
 // ---------- the icons preview ----------
 for (const el of $$('[data-t]')) el.innerHTML = svg(get('o:' + el.dataset.t));
+// Show more: 20 at a time from the 200 originals, which are already loaded, then hand over to the icons page
+const STEP = 20, rest = Object.keys(originals).filter((n) => !$('teaser').querySelector(`[data-t="${n}"]`));
+const cell = (n) => `<a class="cell" href="icons.html#icon=o:${n}" aria-label="${n}" title="${n}"><span class="fig2"><span class="popcon">${svg(get('o:' + n))}</span><span class="shadow"></span></span><span class="name">${n}</span></a>`;
+$('teaserMore').onclick = () => {
+  const next = rest.splice(0, STEP);
+  $('teaser').insertAdjacentHTML('beforeend', next.map(cell).join(''));
+  if (!rest.length) $('teaserMore').hidden = true;
+  else $('teaserMore').textContent = `Show ${Math.min(STEP, rest.length)} more`;
+};
 $('homeSearch').onsubmit = (e) => { e.preventDefault(); const q = $('hq').value.trim(); location.href = 'icons.html' + (q ? '#q=' + encodeURIComponent(q) : ''); };
