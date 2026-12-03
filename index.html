@@ -5,356 +5,303 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>popconui: icons that hop</title>
 <meta name="description" content="Free, open-source outline icons that hop when you hover them. One CSS file, no JavaScript.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff4a1c' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a5b0f5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19.5s-7.5-4.4-7.5-9.7A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5c0 5.3-7.5 9.7-7.5 9.7z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="popconui.css">
 <style>
   :root {
-    --paper: #f2eee4; --paper-2: #f8f5ee; --ink: #15130f; --mute: #8a8377; --line: #dcd5c6; --hot: #ff4a1c;
+    --bg: oklch(0.175 0.014 268); --bg-2: oklch(0.205 0.018 268); --bg-3: oklch(0.235 0.02 268);
+    --line: oklch(1 0 0 / .08); --text: oklch(0.96 0.006 75); --mute: oklch(0.72 0.015 268); --dim: oklch(0.56 0.018 268);
+    --accent: oklch(0.77 0.1 274); --accent-ink: oklch(0.19 0.035 274);
     --size: 28px; --stroke: 1.75;
-    font: 400 16px/1.5 'Geist', system-ui, sans-serif; color: var(--ink); background: var(--paper);
-    -webkit-font-smoothing: antialiased;
+    font: 400 16px/1.55 'Wix Madefor Text', ui-sans-serif, system-ui, sans-serif; color: var(--text); background: var(--bg);
+    -webkit-font-smoothing: antialiased; scroll-padding-top: 140px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; }
-  body::before { /* paper grain */
-    content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: .5; mix-blend-mode: multiply;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
+  [hidden] { display: none !important; }
   a { color: inherit; text-decoration: none; }
-  ::selection { background: var(--hot); color: #fff; }
-  .mono, code, pre, kbd { font-family: 'Geist Mono', ui-monospace, monospace; }
-  .wrap { max-width: 1280px; margin: 0 auto; padding-inline: 32px; }
-  .eyebrow { font: 500 11.5px/1 'Geist Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  button, input, code, pre, kbd { font: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+  h1, h2, h3 { font-weight: 500; margin: 0; letter-spacing: -.02em; }
+  .muted { color: var(--mute); }
 
-  /* top bar */
-  .top { display: flex; justify-content: space-between; align-items: center; height: 72px; border-bottom: 1px solid var(--line); }
-  .brand { font: italic 400 26px/1 'Instrument Serif', serif; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
-  .brand .pop { color: var(--hot); }
-  .top nav { display: flex; gap: 28px; font-size: 14.5px; }
-  .top nav a { display: inline-flex; align-items: center; gap: 7px; color: #45403a; }
-  .top nav a:hover, .top nav a:focus-visible { color: var(--ink); outline: none; }
+  .btn { all: unset; box-sizing: border-box; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; white-space: nowrap; transition: filter .2s; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: oklch(1 0 0 / .06); color: var(--text); box-shadow: 0 0 0 1px var(--line) inset; font-weight: 500; }
+  .btn.ghost:hover { background: oklch(1 0 0 / .1); filter: none; }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .btn svg { width: 17px; height: 17px; }
+
+  /* nav */
+  .nav { position: sticky; top: 0; z-index: 30; background: oklch(0.175 0.014 268 / .8); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .nav .wrap { height: 64px; display: flex; align-items: center; gap: 32px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; margin-right: auto; }
+  .orb { width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7c6a3, #c58ad8 55%, #8a8ff0); }
+  .nav nav { display: flex; gap: 28px; font-size: 15px; color: var(--mute); }
+  .nav nav a { display: inline-flex; align-items: center; gap: 7px; }
+  .nav nav a:hover { color: var(--text); }
+  .nav nav svg { width: 16px; height: 16px; }
+  .gh { height: 36px; padding: 0 14px; font-size: 14px; gap: 8px; }
+  .gh .mark { width: 16px; height: 16px; }
+  .gh .bar { width: 1px; height: 16px; background: currentColor; opacity: .2; }
+  .gh .pop svg { width: 15px; height: 15px; }
+  #stars { font-variant-numeric: tabular-nums; }
 
   /* hero */
-  .hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: calc(100vh - 72px); max-height: 900px; border-bottom: 1px solid var(--line); }
-  .hero-copy { padding: 72px 56px 56px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 48px; }
-  h1 { font: 400 clamp(72px, 9.6vw, 148px)/.86 'Instrument Serif', serif; letter-spacing: -.035em; margin: 28px 0 0; }
-  h1 em { color: var(--hot); }
-  .lede { font-size: 18.5px; line-height: 1.5; color: #4a443c; max-width: 34ch; margin: 0 0 30px; }
-  .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
-  .cta { display: inline-flex; align-items: center; gap: 9px; height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 500; font-size: 15px; border: 1px solid var(--ink); cursor: pointer; background: none; color: var(--ink); font-family: inherit; }
-  .cta.solid { background: var(--ink); color: var(--paper); }
-  .cta:hover { background: var(--ink); color: var(--paper); }
-  .cta.solid:hover { background: var(--hot); border-color: var(--hot); }
-  .cta:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
-  .meta { display: flex; gap: 40px; }
-  .meta div { display: grid; gap: 6px; }
-  .meta b { font: 400 40px/1 'Instrument Serif', serif; }
+  .hero { position: relative; text-align: center; padding: 96px 0 56px; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; left: 50%; top: -260px; width: 900px; height: 600px; transform: translateX(-50%); z-index: -1;
+    background: radial-gradient(closest-side, oklch(0.55 0.12 290 / .35), oklch(0.6 0.12 50 / .12) 60%, transparent); filter: blur(20px); }
+  .hero-icons { display: flex; justify-content: center; gap: 14px; margin-bottom: 28px; }
+  .hero-icons .chip { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--bg-2); border: 1px solid var(--line); }
+  .hero-icons svg { width: 22px; height: 22px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 64px); line-height: 1.05; }
+  .hero p { font-size: 19px; color: var(--mute); margin: 16px auto 32px; max-width: 34ch; }
+  .copy-link { display: inline-flex; align-items: center; gap: 12px; max-width: 100%; padding: 5px 5px 5px 20px; border-radius: 999px; background: var(--bg-2); border: 1px solid var(--line); }
+  .copy-link code { font-size: 14px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .facts { display: flex; justify-content: center; gap: 22px; margin-top: 22px; font-size: 14px; color: var(--dim); flex-wrap: wrap; }
+  .facts span { display: inline-flex; align-items: center; gap: 7px; }
+  .facts i { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
 
-  .stage { position: relative; border-left: 1px solid var(--line); background: var(--paper-2); display: grid; place-items: center; overflow: hidden; cursor: pointer; }
-  .stage::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, #d8d1c1 1px, transparent 1.3px) 0 0 / 22px 22px; opacity: .7; }
-  .stage .figure { position: relative; display: grid; justify-items: center; --pop-lift: 9; }
-  .stage .pop svg { width: min(220px, 40vw); height: min(220px, 40vw); stroke-width: 1.6; }
-  .shadow { width: 62%; height: 14px; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 30, 15, .22), transparent); margin-top: 6px; }
-  .stage .tag { position: absolute; left: 28px; right: 28px; bottom: 24px; display: flex; justify-content: space-between; align-items: end; }
-  .stage .tag b { font: italic 400 30px/1 'Instrument Serif', serif; color: var(--ink); text-transform: none; letter-spacing: 0; }
-  .stage .corner { position: absolute; top: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; }
+  /* catalogue */
+  .catalogue { margin-bottom: 96px; border-radius: 20px; background: var(--bg-2); border: 1px solid var(--line); }
+  .toolbar { position: sticky; top: 64px; z-index: 5; padding: 14px; display: grid; gap: 12px; background: oklch(0.205 0.018 268 / .94); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); border-radius: 20px 20px 0 0; }
+  .toolbar .top { display: flex; gap: 12px; align-items: center; }
+  .search { flex: 1; display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 10px 0 16px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+  .search:focus-within { border-color: oklch(0.77 0.1 274 / .6); }
+  .search svg { width: 18px; height: 18px; color: var(--mute); }
+  .search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; font-size: 15.5px; color: var(--text); }
+  .search input::placeholder { color: var(--dim); }
+  .search kbd { font-size: 12px; color: var(--mute); border: 1px solid var(--line); border-radius: 6px; padding: 1px 7px; }
+  .knobs { display: flex; gap: 18px; flex: none; }
+  .knob { display: flex; align-items: center; gap: 9px; font-size: 13.5px; color: var(--mute); }
+  .knob output { color: var(--text); min-width: 3.4ch; font-variant-numeric: tabular-nums; }
+  input[type=range] { accent-color: var(--accent); width: 84px; }
+  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs button { all: unset; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 999px; font-size: 14px; font-weight: 500; color: var(--mute); white-space: nowrap; display: inline-flex; align-items: center; gap: 7px; }
+  .tabs button span { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .tabs button:hover { color: var(--text); background: oklch(1 0 0 / .04); }
+  .tabs button:focus-visible { outline: 1.5px solid var(--accent); }
+  .tabs button[aria-pressed=true] { background: oklch(0.77 0.1 274 / .16); color: var(--accent); }
+  .tabs button[aria-pressed=true] span { color: oklch(0.77 0.1 274 / .75); }
+  .hint { padding: 12px 18px 0; font-size: 13.5px; color: var(--dim); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; padding: 12px 14px 16px; }
+  .cell { all: unset; box-sizing: border-box; cursor: pointer; aspect-ratio: 1; border-radius: 14px; display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 10px 6px 12px; transition: background .15s; }
+  .cell .figure { display: grid; justify-items: center; align-self: center; }
+  .cell svg { width: var(--size); height: var(--size); stroke-width: var(--stroke); }
+  .cell .shadow { width: calc(var(--size) * .85); height: 5px; margin-top: 3px; border-radius: 50%; background: radial-gradient(closest-side, oklch(0 0 0 / .6), transparent); opacity: 0; }
+  .cell .name { font-size: 12.5px; color: var(--dim); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cell:hover, .cell:focus-visible { background: var(--bg-3); }
+  .cell:hover .shadow, .cell:focus-visible .shadow { opacity: 1; }
+  .cell:hover .name, .cell:focus-visible .name { color: var(--mute); }
+  .cell:focus-visible { outline: 1.5px solid var(--accent); }
+  .cell[aria-pressed=true] { background: oklch(0.77 0.1 274 / .16); color: var(--accent); }
+  .cell[aria-pressed=true] .name { color: var(--accent); }
+  .empty { grid-column: 1 / -1; margin: 0; padding: 64px 0; text-align: center; color: var(--mute); }
+  .empty a { color: var(--accent); }
   @media (prefers-reduced-motion: no-preference) {
-    .pop-play + .shadow, .cell:hover .shadow, .cell:focus-visible .shadow { animation: shadow .7s; }
+    .cell:hover .shadow, .cell:focus-visible .shadow { animation: shadow .7s; }
   }
   @keyframes shadow { /* in step with the hop: shrinks as it rises, spreads on impact */
-    0% { transform: none; } 24% { transform: scaleX(.78); opacity: .6; } 40% { transform: scaleX(1.14); opacity: 1; }
+    0% { transform: none; } 24% { transform: scaleX(.75); opacity: .5; } 40% { transform: scaleX(1.15); opacity: 1; }
     54% { transform: scaleX(.97); } 67% { transform: scaleX(1.03); } 100% { transform: none; }
   }
 
-  /* chorus line */
-  .chorus { border-bottom: 1px solid var(--line); overflow: hidden; }
-  .chorus .wrap { display: flex; justify-content: space-between; align-items: center; height: 92px; gap: 12px; }
-  .chorus .pop svg { width: 26px; height: 26px; }
+  /* use */
+  .use { padding-bottom: 96px; }
+  .use h2 { font-size: clamp(28px, 3.4vw, 36px); }
+  .use > .wrap > p { color: var(--mute); margin: 8px 0 32px; font-size: 17px; }
+  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step { padding: 22px; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); }
+  .step .n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 600; background: oklch(0.77 0.1 274 / .16); color: var(--accent); }
+  .step h3 { font-size: 17px; margin: 16px 0 6px; }
+  .step p { color: var(--mute); font-size: 14.5px; margin: 0 0 16px; }
+  .step pre { margin: 0; padding: 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); font-size: 13px; line-height: 1.65; overflow-x: auto; color: var(--mute); }
+  pre b { font-weight: 500; color: var(--accent); }
+  .step p b { color: var(--text); font-weight: 500; }
 
-  /* catalogue */
-  .cat-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; padding-top: 96px; flex-wrap: wrap; }
-  .cat-head h2 { font: 400 clamp(52px, 7vw, 96px)/.9 'Instrument Serif', serif; letter-spacing: -.03em; margin: 14px 0 0; }
-  .cat-head h2 sup { font: 500 14px 'Geist Mono', monospace; letter-spacing: 0; color: var(--hot); vertical-align: top; margin-left: 6px; }
-  .search { display: flex; align-items: center; gap: 12px; border-bottom: 1.5px solid var(--ink); width: min(380px, 100%); padding-bottom: 10px; }
-  .search input { border: 0; outline: 0; background: none; font: 400 22px 'Instrument Serif', serif; flex: 1; color: var(--ink); min-width: 0; }
-  .search input::placeholder { color: var(--mute); font-style: italic; }
-  .search kbd { font-size: 11px; color: var(--mute); border: 1px solid var(--line); border-radius: 5px; padding: 2px 6px; }
-
-  .filters { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(12px); margin-top: 40px; border-block: 1px solid var(--line); }
-  .filters .wrap { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 58px; }
-  .tabs { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; min-width: 0; }
-  .tabs button { all: unset; cursor: pointer; padding: 8px 12px; border-radius: 999px; font-size: 14px; color: #5c564d; white-space: nowrap; }
-  .tabs button sup { font: 500 10px 'Geist Mono', monospace; margin-left: 3px; color: var(--mute); }
-  .tabs button:hover { color: var(--ink); }
-  .tabs button:focus-visible { outline: 1.5px solid var(--ink); }
-  .tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-  .tabs button[aria-pressed=true] sup { color: #b9b1a2; }
-  .knobs { display: flex; gap: 22px; flex-shrink: 0; }
-  .knob { display: flex; align-items: center; gap: 10px; font: 500 11px 'Geist Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-  .knob output { color: var(--ink); min-width: 3.5ch; letter-spacing: 0; }
-  input[type=range] { -webkit-appearance: none; appearance: none; width: 88px; height: 1.5px; background: var(--ink); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); cursor: grab; }
-  input[type=range]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--ink); }
-
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin: 32px 0 140px; }
-  .cell { all: unset; box-sizing: border-box; cursor: pointer; position: relative; aspect-ratio: 1; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; place-items: center; }
-  .cell .num { position: absolute; top: 12px; left: 14px; font: 400 10.5px 'Geist Mono', monospace; color: #b0a898; }
-  .cell .name { position: absolute; bottom: 12px; left: 14px; right: 14px; font-size: 13px; color: #5c564d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .cell .figure { display: grid; justify-items: center; }
-  .cell svg { width: var(--size); height: var(--size); stroke-width: var(--stroke); }
-  .cell .shadow { width: calc(var(--size) * .9); height: 5px; margin-top: 3px; opacity: 0; }
-  .cell:hover, .cell:focus-visible { background: var(--paper-2); }
-  .cell:hover .shadow, .cell:focus-visible .shadow { opacity: 1; }
-  .cell:focus-visible { outline: 1.5px solid var(--ink); outline-offset: -1.5px; }
-  .cell[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-  .cell[aria-pressed=true] .name { color: var(--paper); }
-  .cell[aria-pressed=true] .num { color: var(--hot); }
-  .cell[aria-pressed=true] .shadow { display: none; }
-  .empty { grid-column: 1 / -1; margin: 0; padding: 80px 0; text-align: center; color: var(--mute); font: italic 28px 'Instrument Serif', serif; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-  .empty a { color: var(--hot); }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--mute); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  footer a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line); }
+  footer a:hover { color: var(--text); }
 
   /* dock */
-  .dock { position: fixed; left: 50%; bottom: 22px; z-index: 20; transform: translate(-50%, 160%); transition: transform .45s cubic-bezier(.2, .9, .3, 1.15);
-    display: flex; align-items: center; gap: 6px; padding: 8px; background: var(--ink); color: var(--paper); border-radius: 20px; box-shadow: 0 18px 50px -12px rgba(20, 15, 5, .45); max-width: calc(100vw - 24px); border: 1px solid #3a352d; visibility: hidden; }
+  .dock { position: fixed; left: 50%; bottom: 20px; z-index: 40; transform: translate(-50%, 160%); visibility: hidden; transition: transform .4s cubic-bezier(.2, .9, .3, 1.15), visibility .4s;
+    display: flex; align-items: center; gap: 6px; padding: 6px; border-radius: 999px; max-width: calc(100vw - 24px);
+    background: oklch(0.22 0.02 268 / .9); backdrop-filter: blur(20px); border: 1px solid oklch(1 0 0 / .1); box-shadow: 0 24px 60px -20px oklch(0.05 0.02 268 / .9); }
   .dock.on { transform: translate(-50%, 0); visibility: visible; }
-  .dock .who { display: flex; align-items: center; gap: 12px; padding: 0 14px 0 8px; min-width: 0; }
-  .dock .who .pop svg { width: 30px; height: 30px; }
-  .dock .who div { display: grid; line-height: 1.15; min-width: 0; }
-  .dock .who b { font: italic 400 22px 'Instrument Serif', serif; white-space: nowrap; }
-  .dock .who span { font: 400 11px 'Geist Mono', monospace; color: #a59d8f; white-space: nowrap; }
-  .dock button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border-radius: 13px; font-size: 14px; font-weight: 500; white-space: nowrap; }
-  .dock button:hover { background: #2a2721; }
-  .dock button:focus-visible { outline: 1.5px solid var(--hot); }
-  .dock button.main { background: var(--hot); color: #fff; }
-  .dock button.main:hover { background: #ff6338; }
-  .dock button svg { width: 17px; height: 17px; }
-  .dock .sep { width: 1px; height: 26px; background: #34302a; margin: 0 2px; }
+  .dock .who { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 4px; min-width: 0; }
+  .dock .who .chip { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); }
+  .dock .who .chip svg { width: 22px; height: 22px; }
+  .dock .who div { display: grid; line-height: 1.25; min-width: 0; }
+  .dock .who b { font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .dock .who small { color: var(--mute); font-size: 12.5px; white-space: nowrap; }
+  .dock .icon-btn { width: 40px; padding: 0; }
 
-  /* use */
-  .use { background: var(--ink); color: var(--paper); padding: 110px 0 120px; }
-  .use .eyebrow { color: #8f877a; }
-  .use h2 { font: 400 clamp(52px, 7vw, 104px)/.92 'Instrument Serif', serif; letter-spacing: -.03em; margin: 16px 0 72px; max-width: 12ch; }
-  .use h2 em { color: var(--hot); }
-  .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #34302a; }
-  .step { padding: 32px 32px 0 0; min-width: 0; }
-  .step + .step { padding-left: 32px; border-left: 1px solid #34302a; }
-  .step .n { font: italic 400 40px/1 'Instrument Serif', serif; color: var(--hot); }
-  .step h3 { font-size: 19px; font-weight: 500; margin: 18px 0 8px; }
-  .step p { color: #b5ad9f; margin: 0 0 22px; font-size: 15px; }
-  .step code, .note code { color: var(--paper); font-size: 13px; }
-  .step pre { margin: 0; padding: 16px 18px; background: #1f1c17; border: 1px solid #2e2a24; border-radius: 12px; font-size: 12.5px; line-height: 1.6; color: #e4ddcf; overflow-x: auto; }
-  pre .t { color: #ff8a66; } pre .a { color: #c9c0ad; } pre .s { color: #9fd4a3; }
-  .note { margin-top: 56px; display: flex; gap: 40px; flex-wrap: wrap; color: #b5ad9f; font-size: 14.5px; }
-  .note b { color: var(--paper); font-weight: 500; }
+  .toast { position: fixed; left: 50%; top: 80px; z-index: 50; transform: translate(-50%, -12px); opacity: 0; transition: .3s; pointer-events: none;
+    display: flex; gap: 8px; align-items: center; padding: 9px 16px; border-radius: 999px; font-size: 14px; background: var(--bg-3); border: 1px solid oklch(1 0 0 / .1); }
+  .toast.on { transform: translate(-50%, 0); opacity: 1; }
+  .toast svg { width: 16px; height: 16px; color: var(--accent); }
 
-  footer { padding: 80px 0 48px; }
-  footer .big { font: italic 400 clamp(64px, 12vw, 180px)/.85 'Instrument Serif', serif; letter-spacing: -.04em; margin: 0; }
-  footer .big .pop { color: var(--hot); }
-  footer .row { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 14px; color: #5c564d; }
-  footer .row a { display: inline-flex; gap: 7px; align-items: center; }
-
-  .toast { position: fixed; left: 50%; top: 22px; z-index: 30; transform: translate(-50%, -150%); background: var(--paper-2); color: var(--ink); border: 1px solid var(--line); padding: 10px 16px; border-radius: 999px; font-size: 14px; display: flex; gap: 8px; align-items: center; transition: transform .35s cubic-bezier(.2, .9, .3, 1.2); box-shadow: 0 10px 30px -10px rgba(20, 15, 5, .3); }
-  .toast.on { transform: translate(-50%, 0); }
-  .toast svg { width: 16px; height: 16px; color: var(--hot); }
-
-  @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr); max-height: none; min-height: 0; }
-    .hero-copy { padding: 48px 0; }
-    .stage { border-left: 0; border-top: 1px solid var(--line); margin-inline: -32px; aspect-ratio: 1.1; }
-    .steps { grid-template-columns: minmax(0, 1fr); }
-    .step + .step { padding-left: 0; border-left: 0; border-top: 1px solid #34302a; margin-top: 32px; }
-    .chorus .pop:nth-child(n+10) { display: none; }
+  @media (max-width: 860px) {
     .knobs { display: none; }
+    .steps { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 640px) {
-    .wrap { padding-inline: 18px; }
-    .stage { margin-inline: -18px; }
-    .top nav a .lbl { display: none; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
-    .dock .who span, .dock .sep, .dock button .lbl { display: none; }
-    .dock .who { padding-right: 6px; }
-    .meta { gap: 28px; }
+  @media (max-width: 600px) {
+    .nav nav { display: none; }
+    .gh .lbl, .gh .bar { display: none; }
+    .hero { padding-top: 64px; }
+    .grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 4px; padding-inline: 8px; }
+    .copy-link code { display: none; }
+    .copy-link { padding-left: 5px; }
+    .dock .who small, .dock .lbl { display: none; }
   }
 </style>
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="#"><span class="pop" data-i="heart"></span>popconui</a>
-  <nav>
-    <a href="#catalogue"><span class="pop" data-i="grid"></span><span class="lbl">Catalogue</span></a>
-    <a href="#use"><span class="pop" data-i="code"></span><span class="lbl">Use</span></a>
-    <a href="https://github.com/aeivrix/popconui"><span class="pop" data-i="star"></span><span class="lbl">GitHub</span></a>
-  </nav>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="orb"></span>popconui</a>
+    <nav>
+      <a href="#icons">Icons</a>
+      <a href="#use">How to use</a>
+    </nav>
+    <a class="btn ghost gh" href="https://github.com/aeivrix/popconui" aria-label="Star popconui on GitHub"><svg class="mark" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lbl">Star</span><span class="bar"></span><span class="pop" data-i="star"></span><span id="stars">–</span></a>
+  </div>
 </header>
 
 <main>
-  <section class="wrap hero">
-    <div class="hero-copy">
-      <div>
-        <span class="eyebrow">An open-source icon set · MIT</span>
-        <h1>Icons that<br><em>hop.</em></h1>
-      </div>
-      <div>
-        <p class="lede">Hover one. It jumps, lands with a squash, the impact ripples through it, and it settles. Some have a part that moves too: a lid lifts, a bell swings.</p>
-        <div class="ctas">
-          <a class="cta solid" href="#catalogue"><span class="pop" data-i="arrow-down"></span><span>Browse <span id="total"></span> icons</span></a>
-          <button class="cta" id="copyLink"><span class="pop" data-i="copy"></span>Copy the CSS link</button>
-        </div>
-      </div>
-      <div class="meta">
-        <div><b id="total2"></b><span class="eyebrow">icons</span></div>
-        <div><b>1</b><span class="eyebrow">CSS file</span></div>
-        <div><b>0</b><span class="eyebrow">JavaScript</span></div>
-      </div>
-    </div>
-    <div class="stage" id="stage" data-pop-trigger title="Click for the next one">
-      <div class="corner eyebrow"><span id="stageNum"></span><span>Click for the next</span></div>
-      <div class="figure"><span class="pop" id="stageIcon"></span><div class="shadow"></div></div>
-      <div class="tag eyebrow"><b id="stageName"></b><span id="stageMotion"></span></div>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-icons" id="heroIcons" aria-hidden="true"></div>
+      <h1>Icons that hop.</h1>
+      <p>Free, open-source outline icons that jump and settle when you hover them. One CSS file, no JavaScript.</p>
+      <div class="copy-link"><code>cdn.jsdelivr.net/gh/aeivrix/popconui@main/popconui.css</code><button class="btn" id="copyLink"><span class="pop" data-i="copy"></span>Copy CSS link</button></div>
+      <div class="facts"><span><i></i><span><b id="total"></b> icons</span></span><span><i></i>MIT licence</span><span><i></i>Works with any framework</span></div>
     </div>
   </section>
 
-  <div class="chorus" aria-hidden="true"><div class="wrap" id="chorus"></div></div>
-
-  <section id="catalogue">
-    <div class="wrap cat-head">
-      <div><span class="eyebrow">Click one to copy it</span><h2>The catalogue<sup id="count"></sup></h2></div>
-      <label class="search"><span class="pop" data-i="search"></span><input id="q" type="search" placeholder="Find an icon…" autocomplete="off" aria-label="Search icons"><kbd>/</kbd></label>
-    </div>
-    <div class="filters">
-      <div class="wrap">
-        <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
-        <div class="knobs">
-          <label class="knob">Size <input id="size" type="range" min="16" max="48" step="1" value="28"><output id="sizeOut">28</output></label>
-          <label class="knob">Stroke <input id="stroke" type="range" min="1" max="2.5" step="0.25" value="1.75"><output id="strokeOut">1.75</output></label>
+  <section class="wrap" id="icons">
+    <div class="catalogue">
+      <div class="toolbar">
+        <div class="top">
+          <label class="search"><span class="pop" data-i="search"></span><input id="q" type="search" placeholder="Search icons" autocomplete="off" aria-label="Search icons"><kbd>/</kbd></label>
+          <div class="knobs">
+            <label class="knob">Size <input id="size" type="range" min="16" max="48" step="1" value="28"><output id="sizeOut">28</output></label>
+            <label class="knob">Stroke <input id="stroke" type="range" min="1" max="2.5" step="0.25" value="1.75"><output id="strokeOut">1.75</output></label>
+          </div>
         </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Categories"></div>
       </div>
+      <p class="hint" id="hint">Hover to see one hop. Click to copy it.</p>
+      <div class="grid" id="grid"></div>
     </div>
-    <div class="wrap"><div class="grid" id="grid"></div></div>
   </section>
 
   <section class="use" id="use">
     <div class="wrap">
-      <span class="eyebrow">How to use it</span>
-      <h2>Three lines, and it <em>hops.</em></h2>
+      <h2>How to use it</h2>
+      <p>Three steps. Nothing to install.</p>
       <div class="steps">
         <div class="step">
-          <div class="n">i.</div>
-          <h3>Add the stylesheet</h3>
-          <p>It holds the hop and every part motion. There's nothing to install.</p>
-          <pre><span class="t">&lt;link</span> <span class="a">rel=</span><span class="s">"stylesheet"</span>
-  <span class="a">href=</span><span class="s">"https://cdn.jsdelivr.net/gh/
-  aeivrix/popconui@main/popconui.css"</span><span class="t">&gt;</span></pre>
+          <div class="n">1</div>
+          <h3>Add the CSS</h3>
+          <p>Put this in your page's <b>&lt;head&gt;</b>.</p>
+          <pre>&lt;link rel="stylesheet" href=
+"https://cdn.jsdelivr.net/gh/aeivrix/
+popconui@main/popconui.css"&gt;</pre>
         </div>
         <div class="step">
-          <div class="n">ii.</div>
-          <h3>Wrap an icon</h3>
-          <p>Copy one from the catalogue as <code>HTML</code> and put it in a link or button.</p>
-          <pre><span class="t">&lt;a</span> <span class="a">href=</span><span class="s">"/projects"</span><span class="t">&gt;</span>
-  <span class="t">&lt;span</span> <span class="a">class=</span><span class="s">"pop"</span><span class="t">&gt;</span>&lt;svg…&gt;<span class="t">&lt;/span&gt;</span>
+          <div class="n">2</div>
+          <h3>Copy an icon</h3>
+          <p>Click any icon above and choose <b>Copy HTML</b>. It comes wrapped and ready.</p>
+          <pre>&lt;a href="/projects"&gt;
+  <b>&lt;span class="pop"&gt;</b>&lt;svg…&gt;<b>&lt;/span&gt;</b>
   Projects
-<span class="t">&lt;/a&gt;</span></pre>
+&lt;/a&gt;</pre>
         </div>
         <div class="step">
-          <div class="n">iii.</div>
+          <div class="n">3</div>
           <h3>Hover it</h3>
-          <p>Links, buttons and labels play it on hover and keyboard focus. For anything else, add <code>data-pop-trigger</code>.</p>
-          <pre><span class="t">&lt;li</span> <span class="a">data-pop-trigger</span><span class="t">&gt;</span>…<span class="t">&lt;/li&gt;</span>
-
-<span class="a">// play it from code</span>
-el.classList.add(<span class="s">'pop-play'</span>)</pre>
+          <p>It hops when its link or button is hovered or focused. On anything else, add <b>data-pop-trigger</b>.</p>
+          <pre>&lt;div <b>data-pop-trigger</b>&gt;
+  &lt;span class="pop"&gt;…&lt;/span&gt;
+&lt;/div&gt;</pre>
         </div>
-      </div>
-      <div class="note">
-        <span><b>16px and up.</b> Below that the motion is too small to see.</span>
-        <span><b>Reduced motion</b> is respected: nothing moves.</span>
-        <span><b>Bigger jump?</b> Set <code>--pop-lift: 3</code> on a parent.</span>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <p class="big">Free, <span class="pop">forever.</span></p>
-  <div class="row"><span>popconui · MIT licence · use it anywhere</span><a href="https://github.com/aeivrix/popconui"><span class="pop" data-i="git-branch"></span>github.com/aeivrix/popconui</a></div>
+<footer>
+  <div class="wrap">
+    <span>popconui · MIT licence · free for anything</span>
+    <span><a href="https://github.com/aeivrix/popconui">GitHub</a> · <a href="https://github.com/aeivrix/popconui/issues/new">Request an icon</a></span>
+  </div>
 </footer>
 
 <div class="dock" id="dock" aria-live="polite">
-  <div class="who"><span class="pop" id="dockIcon"></span><div><b id="dockName"></b><span id="dockMotion"></span></div></div>
-  <button class="main" id="copySvg"><span class="pop" data-i="copy"></span><span><span class="lbl">Copy </span>SVG</span></button>
-  <button id="copyHtml"><span class="pop" data-i="code"></span>HTML</button>
-  <button id="dl" aria-label="Download SVG"><span class="pop" data-i="download"></span><span class="lbl">.svg</span></button>
-  <span class="sep"></span>
-  <button id="close" aria-label="Close"><span class="pop" data-i="x"></span></button>
+  <div class="who"><span class="chip"><span class="pop" id="dockIcon"></span></span><div><b id="dockName"></b><small id="dockMotion"></small></div></div>
+  <button class="btn" id="copySvg"><span class="pop" data-i="copy"></span>Copy SVG</button>
+  <button class="btn ghost" id="copyHtml"><span class="pop" data-i="code"></span><span><span class="lbl">Copy </span>HTML</span></button>
+  <button class="btn ghost icon-btn" id="dl" aria-label="Download SVG" title="Download SVG"><span class="pop" data-i="download"></span></button>
+  <button class="btn ghost icon-btn" id="close" aria-label="Close" title="Close (Esc)"><span class="pop" data-i="x"></span></button>
 </div>
 <div class="toast" id="toast" role="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg><span id="toastMsg"></span></div>
 
 <script type="module">
   import { groups, icons, icon } from './icons.js';
   const $ = (id) => document.getElementById(id);
+  const $$ = (sel) => document.querySelectorAll(sel);
   const names = Object.keys(icons);
   const groupOf = Object.fromEntries(Object.entries(groups).flatMap(([g, set]) => Object.keys(set).map((n) => [n, g])));
-  const num = (n) => String(names.indexOf(n) + 1).padStart(3, '0');
   const verbs = { up: 'bobs', down: 'drops', left: 'nudges', right: 'nudges', fly: 'takes off', back: 'shifts', look: 'looks around',
     swing: 'swings', sway: 'sways', lift: 'lifts', open: 'opens', flap: 'opens', beat: 'beats', blink: 'blinks', spin: 'spins',
     draw: 'draws in', sw: 'spreads', slide: 'slides', shake: 'shakes', tilt: 'tilts', tick: 'ticks', wave: 'waves', roll: 'turns', flip: 'turns a page' };
-  const motion = (n) => ['hops', ...new Set([...icons[n].matchAll(/pc-(\w+)/g)].map((m) => verbs[m[1]]))].join(' + ');
+  const motion = (n) => ['hops', ...new Set([...icons[n].matchAll(/pc-(\w+)/g)].map((m) => verbs[m[1]]))].join(', ');
   const opts = () => ({ size: +$('size').value, stroke: +$('stroke').value });
   const play = (el) => { el.classList.remove('pop-play'); void el.offsetWidth; el.classList.add('pop-play'); };
 
-  for (const el of document.querySelectorAll('[data-i]')) el.innerHTML = icon(el.dataset.i, { size: 18 });
-  $('total').textContent = $('total2').textContent = names.length;
+  for (const el of $$('[data-i]')) el.innerHTML = icon(el.dataset.i, { size: 18 });
+  $('total').textContent = names.length;
 
-  // hero stage: cycles through the icons with the most to show
-  const featured = ['bell', 'trash', 'folder', 'mail', 'settings', 'gift', 'heart', 'unlock', 'clock', 'book', 'globe', 'flag'];
-  let fi = 0, cycle;
-  function feature(n) {
-    $('stageIcon').innerHTML = icon(n);
-    $('stageName').textContent = n; $('stageNum').textContent = 'No. ' + num(n); $('stageMotion').textContent = motion(n);
-    play($('stageIcon'));
-  }
-  const next = () => feature(featured[++fi % featured.length]);
-  const start = () => { clearInterval(cycle); cycle = setInterval(next, 2200); };
-  feature(featured[0]); start();
-  $('stage').onclick = () => { next(); start(); };
+  // GitHub stars; the dash stays if the API is unreachable or rate-limited
+  fetch('https://api.github.com/repos/aeivrix/popconui').then((r) => r.ok && r.json()).then((d) => { if (d) $('stars').textContent = d.stargazers_count.toLocaleString(); }).catch(() => {});
 
-  // chorus line: a wave of hops left to right, then a pause
-  const chorusNames = ['home', 'search', 'heart', 'bell', 'folder', 'mail', 'star', 'trash', 'settings', 'chat', 'send', 'music', 'camera', 'gift', 'rocket', 'leaf'];
-  $('chorus').innerHTML = chorusNames.map((n) => `<span class="pop">${icon(n)}</span>`).join('');
-  const chorus = [...$('chorus').children]; let ci = 0;
-  setInterval(() => { const el = chorus[ci++ % (chorus.length + 12)]; if (el) play(el); }, 90);
+  // hero: a row of icons that hop one after another
+  const heroNames = ['bell', 'trash', 'folder', 'heart', 'mail', 'settings', 'gift'];
+  $('heroIcons').innerHTML = heroNames.map((n) => `<span class="chip"><span class="pop">${icon(n)}</span></span>`).join('');
+  const heroPops = [...$$('#heroIcons .pop')]; let hi = 0;
+  setInterval(() => play(heroPops[hi++ % heroPops.length]), 700);
 
   // catalogue
   $('grid').innerHTML = names.map((n) =>
-    `<button class="cell" data-name="${n}" data-group="${groupOf[n]}" aria-pressed="false" aria-label="${n}"><span class="num">${num(n)}</span><span class="figure"><span class="pop">${icon(n)}</span><span class="shadow"></span></span><span class="name">${n}</span></button>`
-  ).join('') + '<p class="empty" hidden>Nothing by that name. <a href="https://github.com/aeivrix/popconui/issues/new">Ask for it?</a></p>';
+    `<button class="cell" data-name="${n}" data-group="${groupOf[n]}" aria-pressed="false" title="${n}"><span class="figure"><span class="pop">${icon(n)}</span><span class="shadow"></span></span><span class="name">${n}</span></button>`
+  ).join('') + '<p class="empty" hidden>No icon by that name. <a href="https://github.com/aeivrix/popconui/issues/new">Request it on GitHub</a></p>';
 
   let group = 'All';
   $('tabs').innerHTML = ['All', ...Object.keys(groups)].map((g) =>
-    `<button aria-pressed="${g === group}" data-g="${g}">${g}<sup>${g === 'All' ? names.length : Object.keys(groups[g]).length}</sup></button>`).join('');
+    `<button aria-pressed="${g === group}" data-g="${g}">${g}<span>${g === 'All' ? names.length : Object.keys(groups[g]).length}</span></button>`).join('');
   $('tabs').onclick = (e) => {
     const b = e.target.closest('button'); if (!b) return;
     group = b.dataset.g; for (const t of $('tabs').children) t.setAttribute('aria-pressed', t === b); filter();
   };
-
   function filter() {
     const q = $('q').value.trim().toLowerCase(); let shown = 0;
-    for (const c of document.querySelectorAll('.cell')) {
-      const on = (group === 'All' || c.dataset.group === group) && (c.dataset.name.includes(q) || c.dataset.group.toLowerCase().includes(q));
+    for (const c of $$('.cell')) {
+      const on = (group === 'All' || c.dataset.group === group) && (!q || c.dataset.name.includes(q) || c.dataset.group.toLowerCase().includes(q));
       c.hidden = !on; shown += on;
     }
     document.querySelector('.empty').hidden = shown > 0;
-    $('count').textContent = shown;
+    $('hint').textContent = shown ? `${shown} icon${shown === 1 ? '' : 's'}. Hover to see one hop. Click to copy it.` : '';
   }
   $('q').oninput = filter;
   addEventListener('keydown', (e) => {
     if (e.key === '/' && document.activeElement !== $('q')) { e.preventDefault(); $('q').focus(); }
     if (e.key === 'Escape') close();
   });
-
   for (const k of ['size', 'stroke']) $(k).oninput = () => {
     document.documentElement.style.setProperty('--' + k, $(k).value + (k === 'size' ? 'px' : ''));
     $(k + 'Out').textContent = $(k).value;
@@ -363,27 +310,24 @@ el.classList.add(<span class="s">'pop-play'</span>)</pre>
   let sel = null;
   function select(n) {
     sel = n;
-    for (const c of document.querySelectorAll('.cell')) c.setAttribute('aria-pressed', c.dataset.name === n);
-    $('dockIcon').innerHTML = icon(n); $('dockName').textContent = n; $('dockMotion').textContent = `No. ${num(n)} · ${motion(n)}`;
+    for (const c of $$('.cell')) c.setAttribute('aria-pressed', c.dataset.name === n);
+    $('dockIcon').innerHTML = icon(n); $('dockName').textContent = n; $('dockMotion').textContent = motion(n);
     $('dock').classList.add('on'); play($('dockIcon'));
   }
-  function close() {
-    sel = null; $('dock').classList.remove('on');
-    for (const c of document.querySelectorAll('.cell[aria-pressed=true]')) c.setAttribute('aria-pressed', false);
-  }
+  function close() { sel = null; $('dock').classList.remove('on'); for (const c of $$('.cell[aria-pressed=true]')) c.setAttribute('aria-pressed', false); }
   $('grid').onclick = (e) => { const c = e.target.closest('.cell'); if (c) select(c.dataset.name); };
   $('close').onclick = close;
 
   let timer;
   function toast(msg) { $('toastMsg').textContent = msg; $('toast').classList.add('on'); clearTimeout(timer); timer = setTimeout(() => $('toast').classList.remove('on'), 1700); }
   async function copy(text, msg) { await navigator.clipboard.writeText(text); toast(msg); }
-  $('copySvg').onclick = () => copy(icon(sel, opts()), `Copied ${sel}.svg`);
+  $('copyLink').onclick = () => copy('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@main/popconui.css">', 'Copied the CSS link');
+  $('copySvg').onclick = () => copy(icon(sel, opts()), `Copied ${sel} as SVG`);
   $('copyHtml').onclick = () => copy(`<span class="pop">${icon(sel, opts())}</span>`, `Copied ${sel} as HTML`);
-  $('copyLink').onclick = () => copy('<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/aeivrix/popconui@main/popconui.css">', 'Copied the stylesheet link');
   $('dl').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([icon(sel, opts())], { type: 'image/svg+xml' }));
-    a.download = sel + '.svg'; a.click(); URL.revokeObjectURL(a.href); toast(`Saved ${sel}.svg`);
+    a.download = sel + '.svg'; a.click(); URL.revokeObjectURL(a.href); toast(`Downloaded ${sel}.svg`);
   };
   filter();
 </script>

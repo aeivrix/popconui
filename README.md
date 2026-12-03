@@ -1,6 +1,6 @@
 # popconui
 
-144 outline icons that hop when you hover them. Free and MIT licensed.
+200 outline icons that hop when you hover them. Free and MIT licensed.
 
 Browse and copy them at **https://aeivrix.github.io/popconui**.
 
